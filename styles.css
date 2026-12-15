@@ -1,0 +1,495 @@
+:root {
+    /* Paleta principal y de estado (nombres de una palabra) */
+    --nucleo: #c81e1e;
+    --nucleo-oscuro: #a51616;
+    --nucleo-suave: rgba(200, 30, 30, 0.14);
+
+    --apoyo: #1e293b;
+    --apoyo-oscuro: #0f172a;
+    --apoyo-suave: rgba(30, 41, 59, 0.12);
+
+    --acierto: #15803d;
+    --acierto-suave: rgba(21, 128, 61, 0.14);
+
+    --aviso: #b45309;
+    --aviso-suave: rgba(180, 83, 9, 0.16);
+
+    --fallo: #b91c1c;
+    --fallo-oscuro: #991b1b;
+    --fallo-suave: rgba(185, 28, 28, 0.16);
+
+    --dato: #0369a1;
+    --dato-suave: rgba(3, 105, 161, 0.14);
+
+    /* Superficies, textos y bordes */
+    --lienzo: #0b0f19;
+    --panel: #131a2a;
+    --tarjeta: #1a243b;
+    --campo: #0e1422;
+
+    --letra: #f1f5f9;
+    --apagado: #94a3b8;
+    --claro: #ffffff;
+
+    --contorno: #28354f;
+    --foco: #60a5fa;
+
+    /* Radios y sombras */
+    --esquina-s: 6px;
+    --esquina-m: 10px;
+    --esquina-l: 14px;
+    --pildora: 999px;
+
+    --sombra-s: 0 2px 6px rgba(0, 0, 0, 0.25);
+    --sombra-m: 0 8px 20px rgba(0, 0, 0, 0.35);
+    --anillo: 0 0 0 3px rgba(96, 165, 250, 0.3);
+
+    /* Tipografía (nombres de una palabra) y ritmos */
+    --fuente: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+    --codigo: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --talla: 1rem;
+    --altura: 1.55;
+    --rapidez: 0.18s ease;
+}
+
+/* Regla general del modelo de cajas */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Base del documento */
+body.ui-page {
+    margin: 0;
+    font-family: var(--fuente);
+    font-size: var(--talla);
+    line-height: var(--altura);
+    color: var(--letra);
+    background-color: var(--lienzo);
+}
+
+/* Encabezado */
+.ui-header {
+    background: linear-gradient(135deg, var(--panel) 0%, #1f1424 100%);
+    border-bottom: 1px solid var(--contorno);
+    padding: 1.75rem 1.5rem;
+}
+
+.ui-header__brand {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.ui-header__img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--esquina-m);
+    border: 1px solid var(--contorno);
+    box-shadow: var(--sombra-s);
+    object-fit: cover;
+}
+
+.ui-title {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.35rem, 2.5vw, 2rem);
+    line-height: 1.25;
+}
+
+.ui-subtitle {
+    margin: 0;
+    color: var(--apagado);
+}
+
+/* Contenedor principal y secciones */
+.ui-main {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3rem;
+}
+
+.ui-section-heading {
+    margin: 0 0 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--nucleo);
+    font-size: 1.5rem;
+}
+
+.ui-section {
+    background-color: var(--panel);
+    border: 1px solid var(--contorno);
+    border-radius: var(--esquina-l);
+    padding: 1.5rem;
+    margin-bottom: 1.75rem;
+    box-shadow: var(--sombra-s);
+}
+
+.ui-subsection-heading {
+    margin: 0 0 0.5rem;
+    font-size: 1.2rem;
+}
+
+.ui-description {
+    margin: 0 0 1.25rem;
+    color: var(--apagado);
+}
+
+/* Botones */
+.ui-actions,
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1.15rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    color: var(--claro);
+    background-color: var(--apoyo);
+    border: 1px solid transparent;
+    border-radius: var(--esquina-s);
+    cursor: pointer;
+    transition: background-color var(--rapidez), border-color var(--rapidez), box-shadow var(--rapidez), transform var(--rapidez);
+}
+
+.btn:hover {
+    background-color: var(--apoyo-oscuro);
+    transform: translateY(-1px);
+}
+
+.btn:focus,
+.btn:focus-visible {
+    outline: none;
+    box-shadow: var(--anillo);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background-color: var(--nucleo);
+}
+
+.btn-primary:hover {
+    background-color: var(--nucleo-oscuro);
+}
+
+.btn-secondary {
+    background-color: var(--apoyo);
+    border-color: var(--contorno);
+}
+
+.btn-secondary:hover {
+    background-color: var(--apoyo-oscuro);
+}
+
+.btn-danger {
+    background-color: var(--fallo);
+}
+
+.btn-danger:hover {
+    background-color: var(--fallo-oscuro);
+}
+
+/* Badges / Alertas de urgencia y estado */
+.ui-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: center;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    border-radius: var(--pildora);
+    border: 1px solid transparent;
+}
+
+.badge-alta {
+    color: #fca5a5;
+    background-color: var(--fallo-suave);
+    border-color: rgba(248, 113, 113, 0.35);
+}
+
+.badge-media {
+    color: #fcd34d;
+    background-color: var(--aviso-suave);
+    border-color: rgba(251, 191, 36, 0.35);
+}
+
+.badge-baja {
+    color: #86efac;
+    background-color: var(--acierto-suave);
+    border-color: rgba(74, 222, 128, 0.35);
+}
+
+.badge-estado {
+    color: #7dd3fc;
+    background-color: var(--dato-suave);
+    border-color: rgba(56, 189, 248, 0.35);
+}
+
+/* Tarjetas (Cards) */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--tarjeta);
+    border: 1px solid var(--contorno);
+    border-radius: var(--esquina-m);
+    box-shadow: var(--sombra-m);
+    transition: transform var(--rapidez), border-color var(--rapidez);
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    border-color: #3b4f75;
+}
+
+.card-img-top {
+    display: block;
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--contorno);
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.25rem;
+}
+
+.card-title {
+    margin: 0 0 0.6rem;
+    font-size: 1.1rem;
+}
+
+.card-text {
+    margin: 0 0 1.25rem;
+    color: var(--apagado);
+    font-size: 0.95rem;
+    flex: 1;
+}
+
+.btn-solid {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    padding: 0.55rem 1.05rem;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--claro);
+    border-radius: var(--esquina-s);
+    transition: background-color var(--rapidez), box-shadow var(--rapidez), transform var(--rapidez);
+}
+
+.btn-solid.theme-primary {
+    background-color: var(--nucleo);
+}
+
+.btn-solid.theme-primary:hover {
+    background-color: var(--nucleo-oscuro);
+    transform: translateY(-1px);
+}
+
+.btn-solid.theme-primary:focus,
+.btn-solid.theme-primary:focus-visible {
+    outline: none;
+    box-shadow: var(--anillo);
+}
+
+/* Tablas */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: var(--esquina-m);
+    border: 1px solid var(--contorno);
+}
+
+.ui-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+.ui-table thead {
+    background-color: var(--tarjeta);
+}
+
+.ui-table th,
+.ui-table td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--contorno);
+}
+
+.ui-table tbody tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.ui-table tbody tr:hover {
+    background-color: rgba(96, 165, 250, 0.08);
+}
+
+.ui-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Formularios y medidor de contraseña */
+.ui-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+}
+
+.form-group {
+    margin: 0;
+    padding: 0;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--letra);
+}
+
+.form-control,
+.form-select,
+.form-textarea {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--letra);
+    background-color: var(--campo);
+    border: 1px solid var(--contorno);
+    border-radius: var(--esquina-s);
+    transition: border-color var(--rapidez), box-shadow var(--rapidez);
+}
+
+input[type="password"].form-control {
+    font-family: var(--codigo);
+    letter-spacing: 0.08em;
+}
+
+.form-control::placeholder,
+.form-textarea::placeholder {
+    color: #64748b;
+    letter-spacing: normal;
+    font-family: var(--fuente);
+}
+
+.form-control:hover,
+.form-select:hover,
+.form-textarea:hover {
+    border-color: #475569;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-textarea:focus,
+.form-control:active,
+.form-select:active,
+.form-textarea:active {
+    outline: none;
+    border-color: var(--foco);
+    box-shadow: var(--anillo);
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.strength {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+}
+
+.strength-segment {
+    height: 6px;
+    background-color: var(--contorno);
+    border-radius: var(--pildora);
+    transition: background-color var(--rapidez);
+}
+
+.strength-text {
+    display: inline-block;
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+    color: var(--apagado);
+}
+
+/* Radio buttons */
+fieldset.form-group {
+    gap: 0.5rem;
+}
+
+.radio-option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.radio-option input[type="radio"] {
+    accent-color: var(--nucleo);
+    width: 1rem;
+    height: 1rem;
+    cursor: pointer;
+}
+
+.radio-option label {
+    cursor: pointer;
+    color: var(--apagado);
+}
+
+.radio-option input[type="radio"]:checked + label {
+    color: var(--letra);
+    font-weight: 600;
+}
+
+/* Pie de página */
+.ui-footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: var(--apagado);
+    border-top: 1px solid var(--contorno);
+    background-color: var(--panel);
+    font-size: 0.9rem;
+}
